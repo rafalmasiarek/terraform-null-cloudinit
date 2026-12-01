@@ -1,7 +1,17 @@
 # terraform-null-cloudinit
+
+
+
+
+
+
+
+
 ## About
 
 Renders a multipart MIME cloud-init payload (via the `hashicorp/cloudinit` provider) for a `user_data`-style argument - AWS EC2, GCP, Azure, Hetzner, or anywhere else cloud-init runs. Typed helper variables map to native cloud-init cloud-config modules (packages, users, files, mounts, ssh, ansible, ...); `cloud_config` is the escape hatch for anything not covered. The `null` in the name follows the same convention as `terraform-null-tagger`/cloudposse's `terraform-null-label` - this module creates no real infrastructure, only renders a string. It never creates a compute instance, IAM role/service account, or storage bucket on any provider.
+
+
 
 
 
@@ -342,7 +352,7 @@ resource "aws_launch_template" "this" {
 ### Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.8.5 |
 | <a name="requirement_cloudinit"></a> [cloudinit](#requirement\_cloudinit) | >= 2.3 |
 
@@ -353,14 +363,14 @@ No modules.
 ### Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [terraform_data.cloud_config_conflict_check](https://registry.terraform.io/providers/hashicorp/terraform/latest/docs/resources/data) | resource |
 | [cloudinit_config.this](https://registry.terraform.io/providers/hashicorp/cloudinit/latest/docs/data-sources/config) | data source |
 
 ### Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_ansible_core_install"></a> [ansible\_core\_install](#input\_ansible\_core\_install) | Install ansible-core via the distro package manager before running ansible\_playbooks, if ansible-playbook isn't already on PATH. | `bool` | `true` | no |
 | <a name="input_ansible_install_method"></a> [ansible\_install\_method](#input\_ansible\_install\_method) | How to install ansible-core before ansible\_pull runs - "distro" or "pip". Only applies to ansible\_pull (the native module); ansible\_playbooks manages its own install separately, see ansible\_core\_install. | `string` | `"distro"` | no |
 | <a name="input_ansible_playbooks"></a> [ansible\_playbooks](#input\_ansible\_playbooks) | n/a | <pre>list(object({<br/>    path       = string<br/>    inventory  = optional(string, "localhost,")<br/>    connection = optional(string, "local")<br/>    extra_vars = optional(map(string), {})<br/>    tags       = optional(list(string), [])<br/>    become     = optional(bool, true)<br/>  }))</pre> | `[]` | no |
@@ -407,7 +417,7 @@ No modules.
 ### Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_content_types"></a> [content\_types](#output\_content\_types) | content\_type of every part in the rendered payload, in order - useful for debugging without decoding the base64. |
 | <a name="output_generated_cloud_config"></a> [generated\_cloud\_config](#output\_generated\_cloud\_config) | The merged cloud-config object before YAML/base64 rendering - for inspection, not consumption. May contain whatever sensitive content the caller put into files/users/cloud\_config. |
 | <a name="output_has_user_data"></a> [has\_user\_data](#output\_has\_user\_data) | Whether any part was actually generated - lets a caller skip setting user\_data entirely rather than wiring in a null. |
@@ -415,6 +425,8 @@ No modules.
 | <a name="output_rendered"></a> [rendered](#output\_rendered) | Base64-encoded multipart MIME cloud-init payload, ready for a user\_data (or cloud-provider equivalent) argument. Null if there's nothing to render. |
 | <a name="output_required_permissions"></a> [required\_permissions](#output\_required\_permissions) | Per-provider permission requirements for whatever artifacts[] sources are configured, keyed by provider - each null if that provider's scheme isn't used. This module never creates or attaches any of these; wire them into whatever identity the compute actually runs as (AWS IAM role, GCP service account, Azure Managed Identity). |
 | <a name="output_secrets_service"></a> [secrets\_service](#output\_secrets\_service) | Name of the generated oneshot service that materializes secrets[] at boot - order consumers with After=/Requires=. Null if secrets is empty. |
+
+
 
 ## License
 
@@ -437,9 +449,13 @@ Source: https://opensource.org/licenses/MIT
 
 
 See [LICENSE](LICENSE) for full details.
+
+
 ## Authors
 
 - Rafał Masiarek | [website](https://masiarek.pl) | [email](mailto:rafal@masiarek.pl) | [github](https://github.com/rafalmasiarek)
+
+
 
 
 <!-- references -->
